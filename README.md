@@ -1,4 +1,4 @@
-# 📊 Phân tích & Dự báo GMV Thời trang TMĐT Việt Nam
+#  Phân tích & Dự báo GMV Thời trang TMĐT Việt Nam
 
 > **Báo cáo thực tập tốt nghiệp** — Ứng dụng SQL Server, Python và Power BI để phân tích dữ liệu sản phẩm thời trang Tiki và dự báo GMV 3 tháng tới bằng mô hình LightGBM.
 
@@ -12,7 +12,7 @@
 
 ---
 
-## 🎯 Mục tiêu dự án
+##  Mục tiêu dự án
 
 Dự án trả lời 4 câu hỏi kinh doanh cốt lõi:
 
@@ -23,7 +23,7 @@ Dự án trả lời 4 câu hỏi kinh doanh cốt lõi:
 
 ---
 
-## 🗂️ Cấu trúc dự án
+##  Cấu trúc dự án
 
 ```
 TikiProject/
@@ -59,18 +59,16 @@ TikiProject/
 
 ---
 
-## 📦 Dataset
+##  Dataset
 
 | Nguồn | Nội dung | Quy mô |
 |---|---|---|
 | **Tiki Fashion Dataset** (Kaggle) | 6 file CSV thời trang: Backpacks, Fashion Accessories, Men Bags, Men Shoes, Women Bags, Women Shoes | **41,603 sản phẩm** |
 | **GSO — Tổng cục Thống kê VN** | Tổng mức bán lẻ hàng hóa theo năm 2017–2024 | **8 năm × 12 tháng** (nội suy) |
 
-> **Lưu ý về `date_created`:** Cột này là số nguyên = số ngày kể từ `2017-01-01`. Ví dụ: `date_created = 539` → `2018-06-24`. Được chuyển đổi bằng `DATEADD(DAY, date_created, '2017-01-01')` trong SQL.
-
 ---
 
-## ⚙️ Pipeline xử lý dữ liệu
+##  Pipeline xử lý dữ liệu
 
 ```
 [6 CSV Tiki + GSO Excel]
@@ -106,13 +104,13 @@ TikiProject/
 
 ---
 
-## 📊 Kết quả chính
+##  Kết quả chính
 
 ### Hiệu năng mô hình
 
 | Mô hình | RMSE | MAE | Xếp hạng |
 |---|---|---|---|
-| 🥇 **LightGBM** | **144,721,052 VNĐ** | **89,012,703 VNĐ** | **1** |
+|  **LightGBM** | **144,721,052 VNĐ** | **89,012,703 VNĐ** | **1** |
 | Naive Baseline | 304,739,749 VNĐ | 152,931,400 VNĐ | 2 |
 | Linear Regression | 1,859,425,000 VNĐ | 564,506,200 VNĐ | 3 |
 
@@ -130,8 +128,8 @@ TikiProject/
 | **Tổng 3 tháng** | **2.57 tỷ VNĐ** | |
 
 **Top segment dự báo tăng mạnh nhất:**
-- 🥇 **WomenBags**: 1.37 tỷ VNĐ (tăng đột biến trong 02/2025 — 0.95 tỷ)
-- 🥈 **Backpacks**: 0.84 tỷ VNĐ (tăng đều qua 3 tháng)
+-  **WomenBags**: 1.37 tỷ VNĐ (tăng đột biến trong 02/2025 — 0.95 tỷ)
+-  **Backpacks**: 0.84 tỷ VNĐ (tăng đều qua 3 tháng)
 
 ---
 
@@ -148,7 +146,7 @@ TikiProject/
 
 ---
 
-## 💡 Business Insight
+## Business Insight
 
 **1. Xu hướng suy giảm từ 2021:**
 GMV đạt đỉnh năm 2019 (24.16 tỷ/năm) và giảm mạnh từ 2021, phản ánh sự cạnh tranh từ Shopee và TikTok Shop. Doanh nghiệp cần đa dạng hóa kênh bán thay vì phụ thuộc hoàn toàn vào Tiki.
@@ -164,7 +162,7 @@ Dữ liệu lịch sử cho thấy GMV dao động mạnh trong quý 4 (11/11, B
 
 ---
 
-## 🚀 Cách chạy lại dự án
+##  Cách chạy lại dự án
 
 ### Yêu cầu hệ thống
 - Python 3.10+
@@ -179,17 +177,7 @@ cd tiki-fashion-analysis
 pip install -r requirements.txt
 ```
 
-### Chạy bằng Docker (không cần cài Python thủ công)
 
-```bash
-# Build image
-docker build -t tiki-analysis .
-
-# Chạy Jupyter Notebook
-docker run -p 8888:8888 -v $(pwd)/export:/app/export tiki-analysis
-
-# Truy cập: http://localhost:8888
-```
 
 ### Thứ tự chạy
 
@@ -201,18 +189,18 @@ docker run -p 8888:8888 -v $(pwd)/export:/app/export tiki-analysis
 
 ---
 
-## 📁 Mô tả các file output
+##  Mô tả các file output
 
 | File | Mô tả | Số dòng |
 |---|---|---|
-| `panel_data_full.csv` | Panel Data theo Tháng × Segment sau JOIN GSO | ~100 dòng |
-| `panel_data_features.csv` | Panel Data + Lag/Rolling features cho model | ~82 dòng |
-| `Forecast_Results.csv` | Dự báo GMV 3 tháng cho 6 segments | 18 dòng |
-| `Model_Metrics.csv` | RMSE, MAE, MAPE của mô hình LightGBM | 1 dòng |
+| `panel_data_full.csv` | Panel Data theo Tháng × Segment sau JOIN GSO 
+| `panel_data_features.csv` | Panel Data + Lag/Rolling features cho model 
+| `Forecast_Results.csv` | Dự báo GMV 3 tháng cho 6 segments
+| `Model_Metrics.csv` | RMSE, MAE, MAPE của mô hình LightGBM 
 
 ---
 
-## 📚 Tài liệu tham khảo
+##  Tài liệu tham khảo
 
 - Hyndman, R.J. & Athanasopoulos, G. (2021). *Forecasting: Principles and Practice* (3rd ed.). OTexts. [otexts.com/fpp3](https://otexts.com/fpp3)
 - Ke, G. et al. (2017). *LightGBM: A Highly Efficient Gradient Boosting Decision Tree*. NeurIPS.
@@ -222,7 +210,7 @@ docker run -p 8888:8888 -v $(pwd)/export:/app/export tiki-analysis
 
 ---
 
-## 👤 Tác giả
+##  Tác giả
 
 > Sinh viên năm cuối — Báo cáo thực tập tốt nghiệp  
 > Chuyên ngành: Khoa học Máy tính / Công nghệ Thông tin  
