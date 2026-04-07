@@ -54,7 +54,6 @@ TikiProject/
 | **SQL Server + SSMS** | Data Warehouse — lưu trữ, làm sạch, tổng hợp dữ liệu |
 | **Python (Pandas, Scikit-learn, LightGBM)** | EDA, Feature Engineering, Modeling, Forecasting |
 | **Power BI Desktop** | Dashboard tương tác — Actual vs Forecast |
-| **Docker** | Đóng gói môi trường Python để tái sử dụng |
 | **GitHub** | Quản lý phiên bản và chia sẻ dự án |
 
 ---
