@@ -209,11 +209,3 @@ pip install -r requirements.txt
 
 ---
 
-##  Tác giả
-
-> Sinh viên năm cuối — Báo cáo thực tập tốt nghiệp  
-> Chuyên ngành: Khoa học Máy tính / Công nghệ Thông tin  
-
----
-
-*Dự án được thực hiện trong khuôn khổ thực tập tốt nghiệp. Dữ liệu Tiki Fashion được thu thập từ Kaggle phục vụ mục đích học thuật.*
